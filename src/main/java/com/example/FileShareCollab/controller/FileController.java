@@ -1,6 +1,7 @@
 package com.example.FileShareCollab.controller;
 
 import com.example.FileShareCollab.dto.fileDto.*;
+import com.example.FileShareCollab.exception.StorageLimitExceedException;
 import com.example.FileShareCollab.service.FileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -64,7 +65,7 @@ public class FileController {
     public ResponseEntity<FileResponseDto> uploadFile(
             @RequestParam MultipartFile file,
             @RequestParam(required = false) UUID folderId
-    ) throws IOException{
+    ) throws IOException, StorageLimitExceedException {
         return ResponseEntity.ok(fileService.uploadFile(file, folderId));
     }
 }
